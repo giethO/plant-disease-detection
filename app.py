@@ -4,7 +4,23 @@ import numpy as np
 from PIL import Image
 
 # Load trained model
-model = tf.keras.models.load_model("plant_disease_model.h5")
+
+from huggingface_hub import hf_hub_download
+
+@st.cache_resource
+def load_model():
+    model_path = hf_hub_download(
+        repo_id="srini768/plant_disease_model",
+        filename="plant_disease_model.h5"
+    )
+
+    return tf.keras.models.load_model(
+        model_path,
+        compile=False
+    )
+
+model = load_model()
+
 
 # Class names
 class_names = [
